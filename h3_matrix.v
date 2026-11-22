@@ -7,8 +7,8 @@
 //
 //////////////////////////////////////////////////////////////////////////////////
 
-module h3_matrix (
-    parameter HASH_NUMBER = 0
+module h3_matrix #(
+    parameter integer HASH_NUMBER = 0
 ) (
     input  wire [5:0]  i,
     output wire [29:0] data
