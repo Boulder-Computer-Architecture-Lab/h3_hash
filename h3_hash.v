@@ -1,48 +1,40 @@
-//////////////////////////////////////////////////////////////////////////////////
-//
-// Module Name: h3_hash
-// Description: H3 hash function
-//
-// Dependencies: h3_matrix.
-//
-//////////////////////////////////////////////////////////////////////////////////
-
 module h3_hash #(
     parameter integer ADDR_WIDTH  = 64,
     parameter integer HASH_NUMBER = 0
 ) (
     input  wire [ADDR_WIDTH-1:0] addr,
-    output wire [29:0] hash
+    output wire [29:0]           hash
 );
+    localparam integer W = (ADDR_WIDTH < 64) ? ADDR_WIDTH : 64;
 
-    wire [63:0] val = addr;
-    wire [64*30-1:0] h3_col;
+    localparam [29:0] ROW [0:63] = '{
+        30'd33268410,  30'd628677802, 30'd599747653, 30'd215495230,
+        30'd93868534,  30'd1002047931,30'd278507126, 30'd219227366,
+        30'd52837162,  30'd650860353, 30'd586637493, 30'd102904663,
+        30'd683968868, 30'd475612146, 30'd71277086,  30'd401893602,
+        30'd267472014, 30'd993077283, 30'd675919719, 30'd943076868,
+        30'd688992674, 30'd857265418, 30'd467105652, 30'd1053491323,
+        30'd103033901, 30'd566379913, 30'd585882743, 30'd305310710,
+        30'd398146324, 30'd69463153,  30'd584984279, 30'd898051466,
+        30'd156038300, 30'd184168473, 30'd73065106,  30'd884775648,
+        30'd143850006, 30'd950032043, 30'd552695074, 30'd1034695843,
+        30'd129380164, 30'd51850866,  30'd408185106, 30'd443231195,
+        30'd430990623, 30'd452042227, 30'd404750944, 30'd974245177,
+        30'd719581124, 30'd1032766252,30'd174997730, 30'd803856182,
+        30'd401650013, 30'd487732740, 30'd41404232,  30'd603906768,
+        30'd399767123, 30'd851245024, 30'd853872755, 30'd411151284,
+        30'd271430986, 30'd368215982, 30'd1039172162,30'd515190336
+    };
 
-    genvar i;
-
+    genvar j, k;
     generate
-        for (i = 0; i < 64; i = i + 1) begin
-            localparam [5:0] row = i;
-            h3_matrix #(
-                .HASH_NUMBER(HASH_NUMBER)) h3 (
-                .i(row),
-                .data(h3_col[i*30 +: 30])
-            );
+        for (j = 0; j < 30; j = j + 1) begin : g_out
+            wire [W-1:0] col;
+            for (k = 0; k < W; k = k + 1) begin : g_col
+                assign col[k] = addr[k] & ROW[k][j];
+            end
+            assign hash[j] = ^col;
         end
     endgenerate
 
-    function [29:0] xor_cols;
-        input [63:0]      v;
-        input [64*30-1:0] cols;
-        integer           k;
-        begin
-            xor_cols = 30'd0;
-            for (k = 0; k < 64; k = k + 1)
-                if (v[k])
-                    xor_cols = xor_cols ^ cols[k*30 +: 30];
-        end
-    endfunction
-
-    assign hash = xor_cols(val, h3_col);
-
-endmodule // h3_hash
+endmodule
