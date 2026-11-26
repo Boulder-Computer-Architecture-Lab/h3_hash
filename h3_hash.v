@@ -1,3 +1,13 @@
+/////////////////////////////////////////////////////////////////////////////////
+//
+// Create Date: 11/2026
+// Module Name: h3_hash
+// Description: Carter and Wegman's H3 hash.
+// 
+// Dependencies: None.
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
 module h3_hash #(
     parameter integer ADDR_WIDTH  = 64,
     parameter integer HASH_NUMBER = 0
@@ -37,4 +47,4 @@ module h3_hash #(
         end
     endgenerate
 
-endmodule
+endmodule // h3_hash
