@@ -2,7 +2,8 @@
 //
 // Create Date: 11/2026
 // Module Name: h3_hash
-// Description: Carter and Wegman's H3 hash.
+// Description: ROM-based Carter and Wegman's H3 hash. Based on the gem5 
+//              implementation.
 // 
 // Dependencies: None.
 // 
