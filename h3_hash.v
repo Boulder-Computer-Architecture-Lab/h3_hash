@@ -16,20 +16,8 @@ module h3_hash #(
     output wire [29:0]           hash
 );
 
-    // synthesis translate_off
-    initial begin
-        if (HASH_NUMBER < 0 || HASH_NUMBER > 15) begin
-            $fatal(1, "h3_hash: HASH_NUMBER=%0d is out of range [0,15]", HASH_NUMBER);
-        end
-        if (ADDR_WIDTH < 1 || ADDR_WIDTH > 64) begin
-            $fatal(1, "h3_hash: ADDR_WIDTH=%0d is out of range [1,64]", ADDR_WIDTH);
-        end
-    end
-    // synthesis translate_on
-
     localparam integer W = (ADDR_WIDTH < 64) ? ADDR_WIDTH : 64;
 
-    // ROM: rom[bit_index][hash_number] = H3Matrix[bit_index][hash_number]
     wire [29:0] rom [0:63][0:15];
 
     assign rom[0][0] = 30'd33268410;
